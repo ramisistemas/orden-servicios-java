@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orden-servicios-java-config
+  namespace: default
+  labels:
+    app: orden-servicios-java
+data:
+  SPRING_PROFILES_ACTIVE: "prod"

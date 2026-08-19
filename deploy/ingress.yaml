@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orden-servicios-java
+  namespace: default
+  labels:
+    app: orden-servicios-java
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /orden-servicios-java(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: orden-servicios-java
+                port:
+                  name: http

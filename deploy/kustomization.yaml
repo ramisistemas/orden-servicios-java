@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: default
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - configmap.yaml
+  - hpa.yaml
+  - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/name: orden-servicios-java
+  app.kubernetes.io/part-of: system:default/h1-foundation
+  app.kubernetes.io/managed-by: argocd
+  open-horizons/horizon: h1
+
+images:
+  - name: app-image
+    newName: crsuradev.azurecr.io/orden-servicios-java
+    newTag: v0.1.0
